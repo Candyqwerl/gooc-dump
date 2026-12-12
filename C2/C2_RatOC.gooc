@@ -52,7 +52,7 @@ event EventFling            => state Rat_Fling
 event EventSlideHit         => state Rat_Fling
 event EventSlamHit          => state Rat_Squash
 
-var RatCycleLen, RatCycleOffs, RatOrbitRadius, RatPathSpeed, RatTrackOffset, RatTunnelPitch, RatPathStartX, TunnelCenterY,
+var RatCycleLength, RatCycleOffset, RatOrbitRadius, RatPathSpeed, RatTrackOffset, RatTunnelPitch, RatPathStartX, TunnelCenterY,
     RatPathStartZ, RatPathEndX, RatPathEndZ, EntityID, EntityCount, RatTunnelYaw, RatVar15, RatHasPath
 
 expr PlayerPathStartDot = (((player -> x - RatPathStartX) >> 8) * ((RatPathEndX - RatPathStartX) >> 8)) + (((player -> z - RatPathStartZ) >> 8) * ((RatPathEndZ - RatPathStartZ) >> 8))
@@ -420,8 +420,8 @@ sub RatPathTrack() {
 
 state Rat_Orbit {
     code(yaw, cyclelen, cycleoffs, speed, radius, count) {
-        RatCycleLen = cyclelen * 1s / 1.2s
-        RatCycleOffs = cycleoffs * 1s / 1.2s
+        RatCycleLength = cyclelen * 1s / 1.2s
+        RatCycleOffset = cycleoffs * 1s / 1.2s
         RatOrbitRadius = radius
         RatPathSpeed = speed
         if (spawn == S_RAT_CIRCLE_CHILD) {
@@ -469,7 +469,7 @@ state Rat_Circle {
         if (pathlen > 1.0) {
             calcpath(loopseek(pathprog, pathlen + spd(RatPathSpeed) - 1.0, spd(RatPathSpeed)), vvec)
         }
-        troty = -((time(RatCycleLen, RatCycleOffs) << 12) / RatCycleLen)
+        troty = -((time(RatCycleLength, RatCycleOffset) << 12) / RatCycleLength)
         vectransf2(vvec, vtrans, RatOrbitRadius, 0, 0)
         roty = troty - 90deg
         sendeventif(EventHit, collider, STATUS_PLAYER_D_COLLIDER && player -> statusa \ FLAG_GROUNDLAND, 100.0)
@@ -480,8 +480,8 @@ state Rat_Tunnel_Ring {
     statusc 0x0
     code => state Rat_Active
     trans {
-        var cycletime = time(RatCycleLen, RatCycleOffs)
-        var angle = (cycletime << 12) / RatCycleLen
+        var cycletime = time(RatCycleLength, RatCycleOffset)
+        var angle = (cycletime << 12) / RatCycleLength
         calcpath((((sin(angle) * ((pathlen >> 1) - 1)) >> 12) + (pathlen >> 1)), vvec)
         trotz = troty + 90deg
         trotx = 180deg + ((cos(angle) * 40deg) / -360deg)

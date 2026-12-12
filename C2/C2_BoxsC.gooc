@@ -22,7 +22,11 @@
 #anim BOX_GHOST          [BG10V] 1 0
 #anim BOX_NITRO          [Bn10V] 1 0
 #anim BOX_STEEL          [Bs10V] 10 0
+#iflev iq
+#anim BOX_CONTINUE       [BC1iV] 16 0
+#else
 #anim BOX_CONTINUE       [BC10V] 16 0
+#endif
 #anim BOX_DOCTOR         [BD10V] 1 0
 #anim BOX_SPRING_IRON    [BS20V] 10 0
 

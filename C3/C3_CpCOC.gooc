@@ -12,6 +12,7 @@
 #else
 #anim COP_CAR_HIGH [Cp1BV] [Cp1BG] 39 1 2
 #anim COP_CAR_LOW  [Cp2BV] [Cp2BG] 39 1 2
+#endif
 
 #spawn S_COPCAR CopCar_Init
 

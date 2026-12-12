@@ -934,7 +934,8 @@ state Card_Error { // 2
                 72.0,
                 73.0,
                 74.0,
-                75.0)
+                75.0
+            )
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 5.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         }
         SetTextLanguage1(
@@ -942,7 +943,8 @@ state Card_Error { // 2
             77.0,
             78.0,
             79.0,
-            80.0)
+            80.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_EXIT, 0, -57.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         playnull(21)
         do {
@@ -995,14 +997,16 @@ state Card_Corrupt { // 3
             90.0,
             91.0,
             92.0,
-            93.0)
+            93.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_ERASE, 0, -57.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         SetTextLanguage1(
             76.0,
             77.0, 
             78.0,
             79.0, 
-            80.0)
+            80.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_EXIT, 0, -73.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         SelectedItem = ITEM_EXIT
         playnull(5)
@@ -1067,7 +1071,8 @@ state Card_Missing { // 4
             77.0,
             78.0,
             79.0,
-            80.0)
+            80.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_EXIT, 0, -57.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         playnull(16)
         do {
@@ -1406,9 +1411,9 @@ state Card_Write { // 10
         SetTextLanguage3(
             168.0, 152.0, 115.0,
             169.0, 170.0, 117.0,
-            171.0, 119.0, 0.0,
+            171.0, 119.0, 000.0,
             172.0, 157.0, 121.0,
-            173.0, 123.0, 0.0
+            173.0, 123.0, 000.0
         )
         if (TextFrame3) {
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 24.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
@@ -1478,7 +1483,8 @@ state Card_Main { // 11
                 175.0,
                 176.0,
                 177.0,
-                178.0)
+                178.0
+            )
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_MENU_TITLE, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
             MenuRowY = -7.0
             if (load) {
@@ -1487,7 +1493,8 @@ state Card_Main { // 11
                     180.0,
                     181.0,
                     182.0,
-                    183.0)
+                    183.0
+                )
                 spawn2(CardC, S_MENU_TEXT, 1, ITEM_LOAD, 0, MenuRowY, TextFrame1, 2, 0xA3, 0x103, 0, 0)
                 MenuRowY -= 19.0
             }
@@ -1496,16 +1503,18 @@ state Card_Main { // 11
                 185.0, 
                 186.0,
                 187.0,
-                188.0)
+                188.0
+            )
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_SAVE, 0, MenuRowY, TextFrame1, 2, 0xA3, 0x103, 0, 0)
             MenuRowY -= 19.0
             if (delete) {
                 SetTextLanguage1(
-                189.0, 
-                190.0, 
-                191.0,
-                192.0,
-                193.0)
+                    189.0, 
+                    190.0, 
+                    191.0,
+                    192.0,
+                    193.0
+                )
                 spawn2(CardC, S_MENU_TEXT, 1, ITEM_DELETE, 0, MenuRowY, TextFrame1, 2, 0xA3, 0x103, 0, 0)
                 MenuRowY -= 19.0
             }
@@ -1515,7 +1524,8 @@ state Card_Main { // 11
                     195.0, 
                     196.0,
                     197.0,
-                    198.0)
+                    198.0
+                )
                 spawn2(CardC, S_MENU_TEXT, 1, ITEM_UNFORMAT, 0, MenuRowY, TextFrame1, 2, 0xA3, 0x103, 0, 0)
                 MenuRowY -= 19.0
             }
@@ -1524,7 +1534,8 @@ state Card_Main { // 11
                 77.0,
                 78.0,
                 79.0,
-                80.0)
+                80.0
+            )
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_EXIT, 0, MenuRowY, TextFrame1, 2, 0xA3, 0x103, 0, 0)
             MenuRowY -= 19.0
             playnull(5)
@@ -1656,7 +1667,8 @@ state Card_Save { // 12
             185.0,
             186.0,
             187.0, 
-            188.0)
+            188.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_SAVE, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         HighlightSlot = 0
         var0 = 0
@@ -1670,7 +1682,8 @@ state Card_Save { // 12
                 200.0, 
                 201.0, 
                 202.0, 
-                203.0)
+                203.0
+            )
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_CANCEL, 0, -65.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
             message = objectspawned
 
@@ -1867,7 +1880,8 @@ state Card_Delete { // 13
             190.0,
             191.0,
             192.0,
-            193.0)
+            193.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_DELETE, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         HighlightSlot = 0
         var0 = 0
@@ -1880,7 +1894,8 @@ state Card_Delete { // 13
             210.0,
             211.0, 
             212.0, 
-            213.0)
+            213.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_DONE, 0, -65.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         message = objectspawned
         playnull(5)
@@ -1913,7 +1928,8 @@ state Card_Delete { // 13
                             210.0,
                             211.0,
                             212.0,
-                            213.0)
+                            213.0
+                        )
                         spawn2(CardC, S_MENU_TEXT, 1, ITEM_DONE, 0, -65.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
                         message = objectspawned
                     }
@@ -1942,7 +1958,8 @@ state Card_Delete { // 13
                                     215.0,
                                     216.0,
                                     217.0,
-                                    218.0)
+                                    218.0
+                                )
                                 spawn2(CardC, S_MENU_TEXT, 1, ITEM_DELETE_TEXT, -120.0, -65.0, TextFrame1, 1, 0xA3, 0x103, 0, 0)
                                 message = objectspawned
                                 SetTextLanguage2(
@@ -2079,7 +2096,8 @@ state Card_Load { // 14
             180.0,
             181.0,
             182.0, 
-            183.0)
+            183.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_LOAD, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         HighlightSlot = 0
         var0 = 0
@@ -2091,7 +2109,8 @@ state Card_Load { // 14
             200.0,
             201.0,
             202.0,
-            203.0)
+            203.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_CANCEL, 0, -65.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         cancel = objectspawned
         playnull(5)
@@ -2210,7 +2229,8 @@ state Card_EnterName { // 15
             220.0, 
             221.0, 
             222.0, 
-            223.0)
+            223.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_NAME_TITLE, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         RefreshKeyboard()
         SetTextLanguage1(
@@ -2218,14 +2238,16 @@ state Card_EnterName { // 15
             210.0, 
             211.0, 
             224.0, 
-            213.0)
+            213.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_DONE, 0, -57.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         SetTextLanguage1(
             199.0, 
             200.0, 
             201.0, 
             202.0, 
-            203.0)
+            203.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_CANCEL, 0, -73.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 112.0, -22.0, 225.0, 0, 0xA3, 0x103, 0, 0)
         spawn2(CardC, S_CARD_CURSOR, 1)

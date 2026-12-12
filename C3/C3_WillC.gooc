@@ -406,7 +406,7 @@ event Event16 => sub WillyReward
 event Event17 => sub AddLife
 event Event18 => state Willy_Wade
 event Event19 => state Willy_Respawn
-event Event20 => state Willy_Death_Hide
+event Event20 => state Willy_Death_Fish
 event Event21 => state Willy_Bounce_External
 event Event22 => state Willy_Level_Complete
 event Event24 => state Willy_Death
@@ -8109,7 +8109,7 @@ state Willy_Death { // 118
             else if (interrupter -> spawn == 0x340002) {
                 playframe(animframe, 2)
                 statusc = 0
-                changestate(Willy_Death_Hide, arg)
+                changestate(Willy_Death_Fish, arg)
             }
             else if (interrupter -> spawn == 0x4C0000 || interrupter -> spawn == 0x530000) {
                 statusc = 0
@@ -8505,7 +8505,7 @@ state Willy_Death_Explode { // 123
     }
 }
 
-state Willy_Death_Hide { // 124
+state Willy_Death_Fish { // 124
     stateflag 0x22
     statusc 0x1C02
     code(len) {

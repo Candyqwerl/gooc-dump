@@ -165,96 +165,29 @@ expr OBJ_WARP_LIFT = 14.0
 var WarpVar1, WarpVar2, WarpVar3, FloorIndex, WarpVar5, WarpVar6, WarpVar7, WarpVar8, WarpVar9, WarpVar10, WarpVar11,
     WarpVar12, WarpVar13, WarpVar14, WarpVar15, WarpVar16, WarpVar17, WarpVar18, WarpVar19, WarpVar20, WarpRoomTable, WarpVar22
 
-expr PlayerAngle                   = WarpVar1
-expr PlayerDistance                = WarpVar2
-expr FacingTarget                  = WarpVar3
-expr CameraTarget                  = WarpVar5
-expr IdleTimer                     = WarpVar6
-expr CameraTargetChanged           = WarpVar7
-expr CutsceneOBJ                   = WarpVar8
-expr PortalFXOBJ                   = WarpVar9
-expr ProjectorOBJ                  = WarpVar10
-expr RoomDimmerOBJ                 = WarpVar11
-expr LoadSaveOBJ                   = WarpVar12
-expr CheatStep                     = WarpVar13
-expr UnlockCheatStep               = WarpVar14
-expr CutsceneCheatStep             = WarpVar15
-expr WarpCutsceneIndex             = WarpVar16
-expr ActiveAntennaCount            = WarpVar17
-expr PlayerWasWarping              = WarpVar18
-expr DebugCutsceneIndex            = WarpVar19
-expr WarpLiftOBJ                   = WarpVar20
-expr DoorTable                     = WarpRoomTable
-expr PlayerHasMoved                = WarpVar22
-expr CutsceneFlags                 = WarpVar7
-
-expr DistortionLevel               = WarpVar6
-expr TargetDistortionLevel         = WarpVar7
-expr FloorY                        = WarpVar8
-expr ScanOffset                    = WarpVar9
-expr ScanVelocity                  = WarpVar10
-expr TargetFlicker                 = WarpVar11
-expr Flicker                       = WarpVar13
-expr Visibility                    = WarpVar14
-expr TargetVisibility              = WarpVar15
-expr HologramCutsceneIndex         = WarpVar16
-
-expr ProjectorOrbitRadius          = WarpVar6
-expr ProjectorTargetOrbitRadius    = WarpVar7
-expr ProjectorNextRadiusChange     = WarpVar8
-expr ProjectorAnimFrame            = WarpVar9
-expr ProjectorTargetAnimFrame      = WarpVar10
-expr ProjectorNextAnimChange       = WarpVar11
-expr ProjectorAnimAlternation      = WarpVar13
-expr ProjectorOrbitYawSpeed        = WarpVar14
-expr ProjectorTargetOrbitPitch     = WarpVar15
-
-expr PortalAYaw                    = WarpVar1
-expr PortalBYaw                    = WarpVar2
-expr PortalAY                      = WarpVar3
-expr PortalBY                      = WarpVar6
-expr PortalAIndex                  = WarpVar7
-expr PortalBIndex                  = WarpVar8
-expr PortalAlpha                   = WarpVar11
-expr PortalTargetAlpha             = WarpVar12
-expr PortalVIDOLoaded              = WarpVar13
-expr PortalASwirlOffset            = WarpVar14
-expr PortalBSwirlOffset            = WarpVar15
-expr PortalAYawSin                 = WarpVar16
-expr PortalAYawCos                 = WarpVar17
-expr PortalBYawSin                 = WarpVar18
-expr PortalBYawCos                 = WarpVar19
-expr PortalFloorY                  = WarpVar20
-expr PortalTable                   = WarpRoomTable
-
-expr PortalFXYaw                   = WarpVar1
-expr PortalFXUseSlotA              = WarpVar9
-expr PortalFXAlpha                 = WarpVar11
-expr PortalFXYawSin                = WarpVar16
-expr PortalFXYawCos                = WarpVar17
-
-expr PortalFXDoorIndex             = WarpVar7
-expr PortalSwirlIndex              = WarpVar10
-expr PortalSwirlOffset             = WarpVar14
-
-expr SecretDoorBaseY               = WarpVar1
-expr SecretDoorBobOffset           = WarpVar2
-expr SecretDoorWaveOffset          = WarpVar3
-expr SecretDoorBobVelocity         = WarpVar6
-expr SecretDoorNextBobTime         = WarpVar7
-expr SecretDoorAntennaActive       = WarpVar17
-
-
-expr LiftStartPathProg             = WarpVar1
-expr LiftTargetPathProg            = WarpVar2
-expr LiftBarrierFloor              = WarpVar3
-expr LiftMoveDirection             = WarpVar7
-expr LiftRotationSpeed             = WarpVar8
-expr LiftCarryRestoreStep          = WarpVar9
-expr LiftAllowedDirections         = WarpVar10
-
-expr TargetFade                    = WarpVar11
-expr AntennaGlowEndTime            = WarpVar1
+expr PlayerAngle          = WarpVar1
+expr PlayerDistance       = WarpVar2
+expr FacingTarget         = WarpVar3
+expr CameraTarget         = WarpVar5
+expr IdleTimer            = WarpVar6
+expr CameraTargetChanged  = WarpVar7
+expr CutsceneOBJ          = WarpVar8
+expr PortalFXOBJ          = WarpVar9
+expr ProjectorOBJ         = WarpVar10
+expr RoomDimmerOBJ        = WarpVar11
+expr LoadSaveOBJ          = WarpVar12
+expr CheatStep            = WarpVar13
+expr UnlockCheatStep      = WarpVar14
+expr CutsceneCheatStep    = WarpVar15
+expr WarpCutsceneIndex    = WarpVar16
+expr ActiveAntennaCount   = WarpVar17
+expr PlayerWasWarping     = WarpVar18
+expr DebugCutsceneIndex   = WarpVar19
+expr WarpLiftOBJ          = WarpVar20
+expr DoorTable            = WarpRoomTable
+expr PlayerHasMoved       = WarpVar22
+expr CutsceneFlags        = WarpVar7
+expr TargetFade           = WarpVar11
 
 state Monty_Hall_Init { // 0
     code(floor) {
@@ -1043,6 +976,17 @@ state Cutscene_End { // 8
     }
 }
 
+expr HologramDistortionLevel       = WarpVar6
+expr HologramTargetDistortionLevel = WarpVar7
+expr HologramFloorY                = WarpVar8
+expr HologramScanOffset            = WarpVar9
+expr HologramScanVelocity          = WarpVar10
+expr HologramTargetFlicker         = WarpVar11
+expr HologramFlicker               = WarpVar13
+expr HologramVisibility            = WarpVar14
+expr HologramTargetVisibility      = WarpVar15
+expr HologramCutsceneIndex         = WarpVar16
+
 state Cutscene_Init { // 9
     code() {
         FloorIndex = (player -> y + 40m) / 100m
@@ -1052,16 +996,16 @@ state Cutscene_Init { // 9
         if (FloorIndex >= 6) {
             FloorIndex = 5
         }
-        DistortionLevel = 0
-        ScanOffset = 0
-        ScanVelocity = 0
-        Flicker = 0
-        TargetFlicker = 0
+        HologramDistortionLevel = 0
+        HologramScanOffset = 0
+        HologramScanVelocity = 0
+        HologramFlicker = 0
+        HologramTargetFlicker = 0
         vecy = 1
-        Visibility = 0.5
-        TargetVisibility = 0.5
+        HologramVisibility = 0.5
+        HologramTargetVisibility = 0.5
         statusb = 0x80000000 | 0x100000
-        FloorY = FloorIndex * 100m
+        HologramFloorY = FloorIndex * 100m
         y -= 0.5m
         SetScale(0.9S)
         changestate(Cutscene_Sleep)
@@ -1137,7 +1081,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_0, -1.0)
                 PlayCutsceneIntro([C0_2V], [Co12G], [C002V])
                 while (creator -> pathprog < 17) {
@@ -1204,7 +1148,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_4, -1.0)
                 PlayCutsceneIntro([C1_2V], [Co12G], [C102V])
                 while (creator -> pathprog < 17) {
@@ -1240,15 +1184,15 @@ state Cutscene_Play { // 11
                     animframe = (creator -> pathprog - 0x20F) << 8
                     if (creator -> pathprog - 17 >= 0x221 && field_62 < 1) {
                         field_62 = 1
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x22E && field_62 < 2) {
                         field_62 = 2
-                        TargetVisibility = 0
+                        HologramTargetVisibility = 0
                     }
                     else if (creator -> pathprog - 17 >= 0x232 && field_62 < 3) {
                         field_62 = 3
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x236 && field_62 < 4) {
                         field_62 = 4
@@ -1256,19 +1200,19 @@ state Cutscene_Play { // 11
                     }
                     else if (creator -> pathprog - 17 >= 0x25B && field_62 < 5) {
                         field_62 = 5
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x2A4 && field_62 < 6) {
                         field_62 = 6
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x2BD && field_62 < 7) {
                         field_62 = 7
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x2D6 && field_62 < 8) {
                         field_62 = 8
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     if (animframe > 246.0) {
                         break
@@ -1299,7 +1243,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_8, -1.0)
                 PlayCutsceneIntro([C2_2V], [Co12G], [C202V])
                 while (creator -> pathprog < 17) {
@@ -1361,7 +1305,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_11, -1.0)
                 PlayCutsceneIntro([C3_2V], [Co12G], [C302V])
                 while (creator -> pathprog < 17) {
@@ -1441,7 +1385,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_15, -1.0)
                 PlayCutsceneIntro([C4_2V], [Co12G], [C402V])
                 while (creator -> pathprog < 17) {
@@ -1477,11 +1421,11 @@ state Cutscene_Play { // 11
                     animframe = (creator -> pathprog - 0x20F) << 8
                     if (creator -> pathprog - 17 >= 0x279 && field_62 < 1) {
                         field_62 = 1
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x28A && field_62 < 2) {
                         field_62 = 2
-                        TargetVisibility = 0
+                        HologramTargetVisibility = 0
                     }
                     else if (creator -> pathprog - 17 >= 0x29A && field_62 < 3) {
                         field_62 = 3
@@ -1489,7 +1433,7 @@ state Cutscene_Play { // 11
                     }
                     else if (creator -> pathprog - 17 >= 0x2C4 && field_62 < 4) {
                         field_62 = 4
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     if (animframe > 254.0) {
                         break
@@ -1548,7 +1492,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_21, -1.0)
                 PlayCutsceneIntro([C5_2V], [Co12G], [C502V])
                 while (creator -> pathprog < 17) {
@@ -1610,7 +1554,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_24, -1.0)
                 PlayCutsceneIntro([C6_2V], [Co12G], [C602V])
                 while (creator -> pathprog < 17) {
@@ -1672,7 +1616,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_27, -1.0)
                 PlayCutsceneIntro([C7_2V], [Co12G], [C702V])
                     
@@ -1754,7 +1698,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_31, -1.0)
                 PlayCutsceneIntro([C8_2V], [Co12G], [C802V])
                 while (creator -> pathprog < 17) {
@@ -1837,7 +1781,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_36, -1.0)
                 PlayCutsceneIntro([C9_2V], [Co12G], [C902V])
                 while (creator -> pathprog < 17) {
@@ -1858,11 +1802,11 @@ state Cutscene_Play { // 11
                     animframe = (creator -> pathprog - 0x110) << 8
                     if (creator -> pathprog - 17 >= 0x1DB && field_62 < 1) {
                         field_62 = 1
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x1F4 && field_62 < 2) {
                         field_62 = 2
-                        TargetVisibility = 0
+                        HologramTargetVisibility = 0
                     }
                     if (animframe > 254.0) {
                         break
@@ -1886,7 +1830,7 @@ state Cutscene_Play { // 11
                     }
                     else if (creator -> pathprog - 17 >= 0x236 && field_62 < 4) {
                         field_62 = 4
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     if (animframe > 254.0) {
                         break
@@ -1907,11 +1851,11 @@ state Cutscene_Play { // 11
                     animframe = (creator -> pathprog - 0x30E) << 8
                     if (creator -> pathprog - 17 >= 0x3CB && field_62 < 5) {
                         field_62 = 5
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x3F0 && field_62 < 6) {
                         field_62 = 6
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     if (animframe > 254.0) {
                         break
@@ -1932,11 +1876,11 @@ state Cutscene_Play { // 11
                     animframe = (creator -> pathprog - 0x40D) << 8
                     if (creator -> pathprog - 17 >= 0x43B && field_62 < 7) {
                         field_62 = 7
-                        TargetDistortionLevel = 28
+                        HologramTargetDistortionLevel = 28
                     }
                     else if (creator -> pathprog - 17 >= 0x43D && field_62 < 8) {
                         field_62 = 8
-                        TargetVisibility = 1.0
+                        HologramTargetVisibility = 1.0
                     }
                     if (animframe > 254.0) {
                         break
@@ -1983,7 +1927,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_43, -1.0)
                 PlayCutsceneIntro([Ca_2V], [Co12G], [Ca02V])
                 while (creator -> pathprog < 17) {
@@ -2027,7 +1971,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_45, -1.0)
                 PlayCutsceneIntro([Cb_2V], [Co12G], [Cb02V])
                 while (creator -> pathprog < 17) {
@@ -2093,7 +2037,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_48, -1.0)
                 PlayCutsceneIntro([Cc_2V], [Co12G], [Cc02V])
                 while (creator -> pathprog < 17) {
@@ -2156,7 +2100,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(CORTEX_HEAD_52, -1.0)
                 PlayCutsceneIntro([Cd_2V], [Co12G], [Cd02V])
                 while (creator -> pathprog < 17) {
@@ -2220,7 +2164,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(BRIO_HEAD_0, -1.0)
                 PlayCutsceneIntro([B0_2V], [Br12G], [B002V])
                 while (creator -> pathprog < 17) {
@@ -2288,7 +2232,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(BRIO_HEAD_7, -1.0)
                 PlayCutsceneIntro([B1_2V], [Br12G], [B102V])
                 while (creator -> pathprog < 17) {
@@ -2355,7 +2299,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(SIS_HEAD_3, -1.0)
                 PlayCutsceneIntro([S2_2V], [Si12G], [S202V])
                 while (creator -> pathprog < 17) {
@@ -2419,7 +2363,7 @@ state Cutscene_Play { // 11
                     playnull()
                 }
                 sendevent(EventTriggered, creator)
-                TargetVisibility = 1.0
+                HologramTargetVisibility = 1.0
                 setanim(SIS_HEAD_6, -1.0)
                 PlayCutsceneIntro([S3_2V], [Si12G], [S302V])
                 while (creator -> pathprog < 17) {
@@ -2449,9 +2393,9 @@ state Cutscene_Play { // 11
                 deloadfile([Sis1T])
             }
         }
-        TargetVisibility = 0x80
+        HologramTargetVisibility = 0x80
         do {
-            if (Visibility <= 0x80) {
+            if (HologramVisibility <= 0x80) {
                 break
             }
             playframe()
@@ -2463,7 +2407,7 @@ state Cutscene_Play { // 11
     }
     event(e, a) {
         accevif (e == Event14) {
-            TargetVisibility = 0x80
+            HologramTargetVisibility = 0x80
             field_63 = true
         }
     }
@@ -2473,62 +2417,71 @@ state Cutscene_Play { // 11
         }
         roty = atan2(player -> trans)
         vfx = (vfx & 0xFFFF00FF) | 0x800
-        Visibility = seek(Visibility, TargetVisibility, 10)
+        HologramVisibility = seek(HologramVisibility, HologramTargetVisibility, 10)
         UpdateHologramFX()
     }
 }
 
 sub UpdateHologramFX() {
-    if (!DistortionLevel) {
+    if (!HologramDistortionLevel) {
         if (!rand(30)) {
-            ScanVelocity <<= 1
-            TargetDistortionLevel = (3 + rand(5)) << 2
-            DistortionLevel += 1
+            HologramScanVelocity <<= 1
+            HologramTargetDistortionLevel = (3 + rand(5)) << 2
+            HologramDistortionLevel += 1
         }
     }
-    else if (DistortionLevel == TargetDistortionLevel) {
+    else if (HologramDistortionLevel == HologramTargetDistortionLevel) {
         if (!rand(40)) {
-            TargetDistortionLevel = 0
-            DistortionLevel -= 1
-            if (ScanVelocity > 0x2710) {
-                ScanVelocity >>= 1
+            HologramTargetDistortionLevel = 0
+            HologramDistortionLevel -= 1
+            if (HologramScanVelocity > 0x2710) {
+                HologramScanVelocity >>= 1
             }
         }
     }
     else {
-        DistortionLevel = seek(DistortionLevel, TargetDistortionLevel, 1)
+        HologramDistortionLevel = seek(HologramDistortionLevel, HologramTargetDistortionLevel, 1)
     }
 
     if (!rand(60)) {
         if (!rand(2)) {
-            ScanVelocity = 0x1047 + rand(0x411B)
+            HologramScanVelocity = 0x1047 + rand(0x411B)
         }
         else {
-            ScanVelocity = -(0x1047 + rand(0x411B))
+            HologramScanVelocity = -(0x1047 + rand(0x411B))
         }
     }
-    if (!ScanOffset) {
+    if (!HologramScanOffset) {
         if (!rand(2)) {
             vecy = -vecy
-            ScanOffset = 0x57E3F
+            HologramScanOffset = 0x57E3F
         }
     }
-    stalltime = (DistortionLevel & -4) | (GAMETICK & 3)
-    if (ScanOffset + ScanVelocity >= 0x57E40 || ScanOffset + ScanVelocity < 0) {
+    stalltime = (HologramDistortionLevel & -4) | (GAMETICK & 3)
+    if (HologramScanOffset + HologramScanVelocity >= 0x57E40 || HologramScanOffset + HologramScanVelocity < 0) {
         vecy = -vecy
     }
-    ScanOffset = (ScanOffset + (ScanVelocity + 0x57E40)) % 0x57E40
-    vecx = (0x2BF20 + ScanOffset) + FloorY
+    HologramScanOffset = (HologramScanOffset + (HologramScanVelocity + 0x57E40)) % 0x57E40
+    vecx = (0x2BF20 + HologramScanOffset) + HologramFloorY
     if (!rand(15)) {
-        TargetFlicker = rand(0x333)
+        HologramTargetFlicker = rand(0x333)
     }
-    Flicker = seek(Flicker, TargetFlicker, 0xCC)
-    var0 = Flicker + (time(0.1s) * 0x199)
+    HologramFlicker = seek(HologramFlicker, HologramTargetFlicker, 0xCC)
+    var0 = HologramFlicker + (time(0.1s) * 0x199)
     var0 = 16.0 - var0
-    var0 = var0 * Visibility >> 8
+    var0 = var0 * HologramVisibility >> 8
     moda = 16.0 - var0
 }
 
+expr ProjectorOrbitRadius       = WarpVar6
+expr ProjectorTargetOrbitRadius = WarpVar7
+expr ProjectorNextRadiusChange  = WarpVar8
+expr ProjectorAnimFrame         = WarpVar9
+expr ProjectorTargetAnimFrame   = WarpVar10
+expr ProjectorNextAnimChange    = WarpVar11
+expr ProjectorAnimAlternation   = WarpVar13
+expr ProjectorOrbitYawSpeed     = WarpVar14
+expr ProjectorTargetOrbitPitch  = WarpVar15
 
 state Projector_Robot { // 12
     code(yawspd) {
@@ -2617,12 +2570,12 @@ state Projector_Robot { // 12
             var0 = ProjectorTargetOrbitPitch - trotx
             if (var0 > 0) {
                 var0 = var0 >> 3
-                if (!var0) { var0 = 1 }
+                if (!var0)    { var0 = 1 }
                 if (var0 > 8) { var0 = 8 }
             }
             else if (var0 < 0) {
                 var0 = var0 >> 3
-                if (!var0) { var0 = -1 }
+                if (!var0)     { var0 = -1 }
                 if (var0 < -8) { var0 = -8 }
             }
             trotx += var0
@@ -2716,6 +2669,34 @@ state Projector_Robot_Light { // 14
         }
     }
 }
+
+expr PortalAYaw         = WarpVar1
+expr PortalBYaw         = WarpVar2
+expr PortalAY           = WarpVar3
+expr PortalBY           = WarpVar6
+expr PortalAIndex       = WarpVar7
+expr PortalBIndex       = WarpVar8
+expr PortalAlpha        = WarpVar11
+expr PortalTargetAlpha  = WarpVar12
+expr PortalVIDOLoaded   = WarpVar13
+expr PortalASwirlOffset = WarpVar14
+expr PortalBSwirlOffset = WarpVar15
+expr PortalAYawSin      = WarpVar16
+expr PortalAYawCos      = WarpVar17
+expr PortalBYawSin      = WarpVar18
+expr PortalBYawCos      = WarpVar19
+expr PortalFloorY       = WarpVar20
+expr PortalTable        = WarpRoomTable
+
+expr PortalFXYaw        = WarpVar1
+expr PortalFXUseSlotA   = WarpVar9
+expr PortalFXAlpha      = WarpVar11
+expr PortalFXYawSin     = WarpVar16
+expr PortalFXYawCos     = WarpVar17
+
+expr PortalFXDoorIndex  = WarpVar7
+expr PortalSwirlIndex   = WarpVar10
+expr PortalSwirlOffset  = WarpVar14
 
 state Portal_FX_Init { // 15
     code() {
@@ -3101,6 +3082,14 @@ state Portal_Particles { // 24
     }
 }
 
+expr SecretDoorBaseY         = WarpVar1
+expr SecretDoorBobOffset     = WarpVar2
+expr SecretDoorWaveOffset    = WarpVar3
+expr SecretDoorBobVelocity   = WarpVar6
+expr SecretDoorNextBobTime   = WarpVar7
+expr SecretDoorAntennaActive = WarpVar17
+expr AntennaGlowEndTime      = WarpVar1
+
 state Secret_Door_Init { // 25
     code(index) {
         zindex = -26
@@ -3212,6 +3201,14 @@ state Antenna_Glow { // 27
         }
     }
 }
+
+expr LiftStartPathProg     = WarpVar1
+expr LiftTargetPathProg    = WarpVar2
+expr LiftBarrierFloor      = WarpVar3
+expr LiftMoveDirection     = WarpVar7
+expr LiftRotationSpeed     = WarpVar8
+expr LiftCarryRestoreStep  = WarpVar9
+expr LiftAllowedDirections = WarpVar10
 
 state WarpLift_Init { // 28
     statusc 0x200002

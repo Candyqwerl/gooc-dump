@@ -579,7 +579,7 @@ sub FruitInit(item_id, parent_id) {
             else if (level == LEVEL_AirCrash)     { v0 = 2 }
             else if (level == LEVEL_HanginOut)    { v0 = 3 }
             else if (level == LEVEL_SewerOrLater) { v0 = 4 }
-            else { v0 = 0}
+            else                                  { v0 = 0 }
             spawn(9, 47, 1, v0) 
         }
     }

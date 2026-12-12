@@ -1030,7 +1030,8 @@ state Card_Error { // 2
                 72.0,
                 73.0, 
                 74.0, 
-                75.0)
+                75.0
+            )
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 5.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         }
         SetTextLanguage1(
@@ -1038,7 +1039,8 @@ state Card_Error { // 2
             77.0, 
             78.0, 
             79.0, 
-            80.0)
+            80.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_EXIT, 0, -57.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         playnull(21)
         do {
@@ -1079,9 +1081,9 @@ state Card_Corrupt { // 3
         SetTextLanguage2(
             81.0, 82.0,
             83.0, 84.0,
-            85.0, 0.0,
+            85.0, 00.0,
             86.0, 87.0,
-            88.0, 0.0
+            88.0, 00.0
         )
         if (TextFrame2) {
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 14.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
@@ -1095,14 +1097,16 @@ state Card_Corrupt { // 3
             90.0, 
             91.0,
             92.0,
-            93.0)
+            93.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_ERASE, 0, -57.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         SetTextLanguage1(
             76.0,
             77.0, 
             78.0, 
             79.0, 
-            80.0)
+            80.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_EXIT, 0, -73.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         SelectedItem = ITEM_EXIT
         playnull(5)
@@ -1153,10 +1157,10 @@ state Card_Missing { // 4
         SetCardTitle(31.0, 32.0, 33.0)
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_CARD_TITLE, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         SetTextLanguage2(
-            94.0, 0.0,
-            95.0, 96.0,
-            97.0, 0.0,
-            98.0, 99.0,
+            94.0,  00.0,
+            95.0,  96.0,
+            97.0,  00.0,
+            98.0,  99.0,
             100.0, 101.0
         )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 14.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
@@ -1171,7 +1175,8 @@ state Card_Missing { // 4
             77.0,
             78.0, 
             79.0, 
-            80.0)
+            80.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_EXIT, 0, -57.0, TextFrame1, 2, 0xA3, 0x103, 0, 0)
         playnull(16)
         do {
@@ -1189,10 +1194,10 @@ state Card_Missing { // 4
                     interrupter = line2
                     sendevent(Event1, interrupter)
                     SetTextLanguage2(
-                        102.0, 0.0,
+                        102.0, 000.0,
                         103.0, 104.0,
-                        105.0, 0.0,
-                        106.0, 0.0,
+                        105.0, 000.0,
+                        106.0, 000.0,
                         107.0, 108.0
                     )
                     spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 14.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
@@ -1404,9 +1409,9 @@ state Card_Unformat { // 8
         SetTextLanguage3(
             148.0, 149.0, 150.0,
             151.0, 152.0, 112.0,
-            153.0, 114.0, 0.0,
+            153.0, 114.0, 000.0,
             154.0, 155.0, 116.0,
-            156.0, 118.0, 0.0
+            156.0, 118.0, 000.0
         )
         if (TextFrame3) {
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 24.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
@@ -1452,11 +1457,11 @@ state Card_ReadDirectory { // 9
         SetCardTitle(31.0, 32.0, 33.0)
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_CARD_TITLE, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         SetTextLanguage3(
-            157.0, 142.0, 0.0,
+            157.0, 142.0, 000.0,
             158.0, 159.0, 112.0,
             160.0, 161.0, 114.0,
             162.0, 163.0, 116.0,
-            164.0, 118.0, 0.0
+            164.0, 118.0, 000.0
         )
         if (TextFrame3) {
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 24.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
@@ -1504,9 +1509,9 @@ state Card_Write { // 10
         SetTextLanguage3(
             165.0, 149.0, 142.0,
             166.0, 167.0, 112.0,
-            168.0, 114.0, 0.0,
+            168.0, 114.0, 000.0,
             169.0, 155.0, 116.0,
-            170.0, 118.0, 0.0
+            170.0, 118.0, 000.0
         )
         if (TextFrame3) {
             spawn2(CardC, S_MENU_TEXT, 1, ITEM_STATIC, 0, 24.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
@@ -1572,7 +1577,8 @@ state Card_Main { // 11
             172.0,
             173.0,
             174.0, 
-            175.0)
+            175.0
+        )
         spawn2(CardC, S_MENU_TEXT, 1, ITEM_MENU_TITLE, 0, 85.0, TextFrame1, 0, 0xA3, 0x103, 0, 0)
         MenuRowY = -7.0
         if (load) {

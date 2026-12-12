@@ -52,7 +52,7 @@ expr DropVertex        = var0
 expr PathSpeed         = field_61
 expr DescentSpeed      = field_61
 expr WingAnim          = field_61
-expr DescentRollAmount = invincibletime
+expr DeathRollAmount   = invincibletime
 expr ClockBalloonOBJ   = 50.0
 
 array BomberDrops1 = { 0xFFFFFFFF, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xFFFFFFFF }
@@ -659,7 +659,7 @@ state Bomber_Crash { // 4
                 }
             }
             PlayerDistance = distance(player, DIST_NO_Y)
-            DescentRollAmount = 0
+            DeathRollAmount = 0
             interrupter = GLOBAL_11
             sendevent(EventTriggered, interrupter)
             {
@@ -739,11 +739,11 @@ state Bomber_Crash { // 4
             }
         }
         rotx += vecx
-        DescentRollAmount += 1
-        if (DescentRollAmount > 2.4deg) {
-            DescentRollAmount = 2.4deg
+        DeathRollAmount += 1
+        if (DeathRollAmount > 2.4deg) {
+            DeathRollAmount = 2.4deg
         }
-        rotz = (rotz + DescentRollAmount) % 360deg
+        rotz = (rotz + DeathRollAmount) % 360deg
         DescentSpeed = seek(DescentSpeed, 12m, 0.1m)
         vectransf(vtrans, vtrans, spd(DescentSpeed), 0, 0)
         if ((frametime & 15) == 8) {

@@ -2,7 +2,7 @@
 
 #include "..\\Includes\\goolstdlib.gooc"
 #include "..\\Includes\\C3_ShadC.gooh"
-//gooc -c 3 -r pal -l t "C3\C3_MeoOC.gooc" "C3\Out\C3_MeoOC.nsentry"
+//gooc -c 3 -r pal -l b "C3\C3_MeoOC.gooc" "C3\Out\C3_MeoOC.nsentry"
 
 #anim FROG_HOP_1       [FrobV] [FrobG] 34 1 2
 #anim FROG_HOP_2       [Fd1bV] [FrobG] 22 1 2
@@ -48,52 +48,11 @@
 #spawn S_BOLT          Bolt_Init
 #spawn S_RAIN          Rain_Sound
 
-var FrogHopPending, FrogHalfCycle, FrogStartPoint, FrogTargetPoint, FrogTargetX, FrogTargetY, FrogTargetZ, FrogStartX,
-    FrogStartY, FrogStartZ, FrogTrackOffset, FrogCollateral, FrogCroakTimer
-
-expr KnightBaseYaw          = stalltime
-expr KnightHitAccepted      = field_62
-expr KnightZindexLow        = groundvel
-expr KnightZindexMid        = FrogHopPending
-expr KnightZindexHigh       = FrogStartPoint
-expr KnightZThresholdLow    = FrogHalfCycle
-expr KnightZThresholdHigh   = FrogTargetPoint
-
-expr FrogTrackLimit         = field_62
-expr FrogCycleOffset        = stalltime
-expr FrogReturning          = groundvel
-expr FrogCycleTime          = FrogHalfCycle
-
-expr GoatHalfCycle          = stalltime
-expr GoatCycleLength        = field_62
-expr GoatCycleOffset        = groundvel
-expr GoatReturning          = FrogHopPending
-expr GoatTrackLimit         = FrogStartPoint
-expr GoatTrackOffset        = FrogTargetPoint
-expr GoatInitialYaw         = FrogTargetX
-expr GoatBleatTimer         = FrogTargetY
-expr GoatZindexLow          = FrogTargetZ
-expr GoatZindexMid          = FrogStartX
-expr GoatZindexHigh         = FrogStartZ
-expr GoatZThresholdLow      = FrogStartY
-expr GoatZThresholdHigh     = FrogTrackOffset
-
-expr LogZindexLow           = stalltime
-expr LogZindexMid           = field_62
-expr LogZindexHigh          = FrogHopPending
-expr LogZThresholdLow       = groundvel
-expr LogZThresholdHigh      = FrogHalfCycle
-expr LogZindexOffset        = FrogStartPoint
-
-expr FenceZindexLow         = stalltime
-expr FenceZindexHigh        = field_62
-expr FenceZThreshold        = groundvel
-expr FenceZindexOffset      = FrogStartPoint
-
-expr BoltStrikeTime         = stalltime
-expr BoltFrame              = stalltime
-expr RainVoice              = stalltime
-
+var MedVar1, MedVar2, MedVar3, MedVar4,
+    MedVar5, MedVar6, MedVar7, MedVar8,
+    MedVar9, MedVar10, MedVar11, MedVar12,
+    MedVar13
+    
 state Chimney_Smoke { // 0 
     statusc 0
     code() {
@@ -105,6 +64,14 @@ state Chimney_Smoke { // 0
         } while (1)
     }
 }
+
+expr KnightBaseYaw          = stalltime
+expr KnightHitAccepted      = field_62
+expr KnightZindexLow        = groundvel
+expr KnightZindexMid        = MedVar1
+expr KnightZindexHigh       = MedVar3
+expr KnightZThresholdLow    = MedVar2
+expr KnightZThresholdHigh   = MedVar4
 
 state Knight_Init { // 1
     statusc 0
@@ -329,6 +296,24 @@ state Knight_Head { // 6
         rotx = degseek(rotx, atan2_3d(self, player -> trans) - 25deg, 90deg)
     }
 }
+
+expr FrogHopPending   = MedVar1
+expr FrogCycleTime    = MedVar2
+expr FrogHalfCycle    = MedVar2
+expr FrogStartPoint   = MedVar3
+expr FrogTargetPoint  = MedVar4
+expr FrogTargetX      = MedVar5
+expr FrogTargetY      = MedVar6
+expr FrogTargetZ      = MedVar7
+expr FrogStartX       = MedVar8
+expr FrogStartY       = MedVar9
+expr FrogStartZ       = MedVar10
+expr FrogTrackOffset  = MedVar11
+expr FrogCollateral   = MedVar12
+expr FrogCroakTimer   = MedVar13
+expr FrogTrackLimit   = field_62
+expr FrogCycleOffset  = stalltime
+expr FrogReturning    = groundvel
 
 state Frog_Hop { // 7
     statusc 0
@@ -596,6 +581,20 @@ sub SetExplosionColor() {
     SetScale(3S)
 }
 
+expr GoatHalfCycle          = stalltime
+expr GoatCycleLength        = field_62
+expr GoatCycleOffset        = groundvel
+expr GoatReturning          = MedVar1
+expr GoatTrackLimit         = MedVar3
+expr GoatTrackOffset        = MedVar4
+expr GoatInitialYaw         = MedVar5
+expr GoatBleatTimer         = MedVar6
+expr GoatZindexLow          = MedVar7
+expr GoatZindexMid          = MedVar8
+expr GoatZindexHigh         = MedVar10
+expr GoatZThresholdLow      = MedVar9
+expr GoatZThresholdHigh     = MedVar11
+
 state Goat_Init { // 9
     statusc 0
     code(cyclelen, cycleoffs, limit, low, mid, cut1, high, cut2) {
@@ -861,6 +860,13 @@ state Crash_Body { // 16
     }
 }
 
+expr LogZindexLow           = stalltime
+expr LogZindexMid           = field_62
+expr LogZindexHigh          = MedVar1
+expr LogZThresholdLow       = groundvel
+expr LogZThresholdHigh      = MedVar2
+expr LogZindexOffset        = MedVar3
+
 state Medieval_Log { // 17
     stateflag 0x4004081
     statusc 0x80012
@@ -896,6 +902,11 @@ sub UpdateLogZindex() {
     }
 }
 
+expr FenceZindexLow         = stalltime
+expr FenceZindexHigh        = field_62
+expr FenceZThreshold        = groundvel
+expr FenceZindexOffset      = MedVar3
+
 state Medieval_Fence { // 18
     stateflag 0x4004081
     statusc 0x80012
@@ -922,6 +933,10 @@ sub UpdateFenceZindex() {
         zindex += FenceZindexOffset
     }
 }
+
+expr BoltStrikeTime         = stalltime
+expr BoltFrame              = stalltime
+expr RainVoice              = stalltime
 
 state Bolt_Init { // 19
     statusc 0

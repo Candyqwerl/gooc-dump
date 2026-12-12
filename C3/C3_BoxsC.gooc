@@ -138,19 +138,14 @@ expr BoxTransFunc             = BoxVar4
 expr BoxCollisionMask         = BoxVar5
 expr BoxPathParent            = BoxVar5
 expr BoxBaseY                 = BoxVar10
-
 expr BoxWaveOriginX           = BoxVar5
 expr BoxWaveOriginZ           = BoxVar11
-
 expr BoxSlotLastChangeTime    = BoxVar5
 expr BoxSlotInterval          = BoxVar10
 expr BoxSlotIndex             = BoxVar11
-
 expr BoxSpringPopulsion       = BoxVar8
-
 expr BoxFruitHits             = BoxVar8
 expr BoxFruitBreakPoint       = BoxVar9
-
 expr BoxFlashInterval         = BoxVar6
 expr BoxFlashOffset           = BoxVar7
 expr BoxTNTFuse               = BoxVar9
@@ -222,8 +217,7 @@ sub BoxInitWaterEffect() { // S-158
 }
 
 sub BoxTransOcean() { // S-177
-    ins79(x, BoxWaveOriginX)
-    BoxVar12 = sp
+    BoxVar12 = ins79(x, BoxWaveOriginX)
     groundy = BoxVar12 - 0.4m
     y = groundy
     ins80(BoxWaveOriginX, vecx)
@@ -459,17 +453,17 @@ state Box_Normal_Spawn { // 0
                 reward = timetrialreward
                 flags |= BOX_FLAG_AUTO_COLLECT
             }
-            var reward = reward
-            if (reward == 111.0) {
+            var r = reward
+            if (r == 111.0) {
                 SetBoxAnim(BOX_NORMAL, 4, 0)
             }
-            else if (reward == 112.0) {
+            else if (r == 112.0) {
                 SetBoxAnim(BOX_NORMAL, 5, 0)
             }
-            else if (reward == 113.0) {
+            else if (r == 113.0) {
                 SetBoxAnim(BOX_NORMAL, 6, 0)
             }
-            else if (reward == REWARD_ID_DOCTOR) {
+            else if (r == REWARD_ID_DOCTOR) {
                 SetBoxAnim(BOX_NORMAL, 3, 0)
                 spawn = S_BOX_DOCTOR
             }
@@ -1835,7 +1829,7 @@ state Box_TNT_Spawn { // 35
     stateflag 0x281
     statusc 0
     event => sub EventBoxTNT
-    trans => sub TransBoxTNT
+    trans => sub BoxTransTNT
     code(reward, flags, ghost_target, path_delay, fuse) {
         setanim(BOX_TNT, 0)
         BoxFlashInterval = 2s
@@ -1886,7 +1880,7 @@ sub EventBoxTNT(e, a) {
     accevcstate(Box_TNT_Countdown, e == EventHitInvincible)
 }
 
-sub TransBoxTNT() {
+sub BoxTransTNT() {
     BoxTransCommon()
     if (!STATUS_FIRSTFRAME) {
         if (time(BoxFlashInterval, BoxFlashOffset)) {
@@ -1902,7 +1896,7 @@ state Box_TNT { // 36
     stateflag 0x201
     statusc 0
     event => sub EventBoxTNT
-    trans => sub TransBoxTNT
+    trans => sub BoxTransTNT
     code() {
         sleep()
     }
@@ -1910,9 +1904,9 @@ state Box_TNT { // 36
 
 state Box_Nitro_Spawn { // 37
     statusc 0
-    trans => sub TransBoxNitro
+    trans => sub BoxTransNitro
     code(reward, flags, ghost_target) {
-        settrans(TransBoxNitro)
+        settrans(BoxTransNitro)
         setanim(BOX_NITRO, 0)
         BoxInit(100.0)
         density = 40.0
@@ -1941,7 +1935,7 @@ inline sub SetBoxGravity(velocity) {
     statusb |= FLAG_GRAVITY | FLAG_PHYSICS_ENGINE | FLAG_SOLID_BOTTOM
 }
 
-sub TransBoxNitro() {
+sub BoxTransNitro() {
     BoxTransCommon()
     if (collider && !(BoxFlags & BOX_FLAG_NITRO_SOLID)) {
         sendevent(Event63, collider, 100.0)
@@ -1960,7 +1954,7 @@ state Box_Nitro { // 38
     stateflag 0x201
     statusc 0
     event => state Box_Nitro_Spawn
-    trans => sub TransBoxNitro
+    trans => sub BoxTransNitro
     code() {
         sleep()
     }

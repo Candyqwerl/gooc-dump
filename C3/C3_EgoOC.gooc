@@ -56,28 +56,7 @@ expr CrocReverseFacing      = EgyptVar4
 expr CrocFacingRepeatCount  = EgyptVar5
 expr CrocJumpBaseY          = EgyptVar6
 expr CrocFXDepthThreshold   = EgyptVar7
-
 expr SwitchTargetOBJ        = EgyptVar1
-
-expr CobraCycleOffset       = EgyptVar1
-expr CobraYaw               = EgyptVar2
-expr CobraVar3              = EgyptVar3
-
-expr DartTravelDistance     = EgyptVar1
-expr DartFlightDuration     = EgyptVar2
-expr DartOriginX            = EgyptVar3
-expr DartOriginY            = EgyptVar4
-expr DartOriginZ            = EgyptVar5
-expr DartStepDistance       = EgyptVar6
-expr DartSmokeCountdown     = EgyptVar7
-
-expr SpearTipHoldDuration   = EgyptVar1
-expr SpearHalfHoldDuration  = EgyptVar2
-expr SpearFullHoldDuration  = EgyptVar3
-expr SpearRetractedDuration = EgyptVar4
-expr SpearCycleLength       = EgyptVar5
-expr SpearCycleOffset       = EgyptVar6
-expr SpearHitYVelocity      = EgyptVar7
 
 state Crocodile_Init { // 0
     statusc 0
@@ -310,6 +289,10 @@ state Switch_Released { // 6
     }
 }
 
+expr CobraCycleOffset       = EgyptVar1
+expr CobraYaw               = EgyptVar2
+expr CobraVar3              = EgyptVar3
+
 state Cobra_Init { // 7
     statusc 0
     code(cycleoffs, yaw, unused) {
@@ -378,6 +361,14 @@ state Dart_Trigger { // 9
         } while (1)
     }
 }
+
+expr DartTravelDistance     = EgyptVar1
+expr DartFlightDuration     = EgyptVar2
+expr DartOriginX            = EgyptVar3
+expr DartOriginY            = EgyptVar4
+expr DartOriginZ            = EgyptVar5
+expr DartStepDistance       = EgyptVar6
+expr DartSmokeCountdown     = EgyptVar7
 
 state Dart_Init { // 10
     statusc 0x1000000
@@ -470,6 +461,14 @@ state Dart_Smoke { // 14
         playframes(DART_SMOKE, 2.0, 0.0, 15.0)
     }
 }
+
+expr SpearTipHoldDuration   = EgyptVar1
+expr SpearHalfHoldDuration  = EgyptVar2
+expr SpearFullHoldDuration  = EgyptVar3
+expr SpearRetractedDuration = EgyptVar4
+expr SpearCycleLength       = EgyptVar5
+expr SpearCycleOffset       = EgyptVar6
+expr SpearHitYVelocity      = EgyptVar7
 
 state Spear_Init { // 15
     stateflag 0x4804081

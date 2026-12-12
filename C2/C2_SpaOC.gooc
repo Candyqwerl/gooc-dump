@@ -88,12 +88,12 @@ state Space_Box_Float { // 1
         }
         vely = (vely * 248) >> 8
         unless (abs(vely) & ~(64g - 1)) {
-            settrans(Space_Box_Trans)
+            settrans(SpaceBoxTrans)
         }
     }
 }
 
-sub Space_Box_Trans() __trans {
+sub SpaceBoxTrans() __trans {
     once {
         v0 = 0m
         groundy = y

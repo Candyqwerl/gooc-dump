@@ -34,8 +34,6 @@ var Lifetime, HasTarget, TargetX, TargetY, TargetZ, FireflyID, BonusFlag, Collec
     DetachGroundY, FireflyBaseY, FireflyBaseX, IdleBobAmpY, IdleBobAmpX, FlyAwaySpeed, OrbitPitch, TargetOrbitPitch, OrbitYaw, OrbitYawSpeed,
     OrbitRadius, TargetOrbitRadius, PathBobOffset, PathBobVelocity, NextBobTime, FollowingPath, FlarePulse, FlareAlpha, GlowAlpha, FlareScreenAngle, RotateFlare
 
-// Replace stateflag bits 0x10000 with 0x40000 if using in c2
-
 state Firefly_Init { // 0
     code(lifetime, override, target, tx, ty, tz, index, bonus, yoff) {
         vfx = (vfx & 0xFFFFFF00) | 0x600
@@ -447,7 +445,6 @@ state Flare_Master { // 6
         x = creator -> x
         y = creator -> y
         z = creator -> z
-        // Native reads creator -> FlarePulse here then discards the value, same dead read as c2
         zindex = creator -> zindex
         FlarePulse = (16.0 * time(12)) / 12
         if (FlarePulse >= 8.0) {

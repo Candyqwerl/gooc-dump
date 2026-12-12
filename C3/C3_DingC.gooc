@@ -172,8 +172,7 @@ expr DingoSpeechOBJ      = field_62
 expr ShotDeathThreshold  = var0
 expr PentaCenterDistance = var0
 
-/* Angle offset / death count limit pairs (each volley ends with 0x1869F) */
-/* OG pool offs: 0x11C[0], 0x160[17], 0x1E4[50] */
+/* Angle offset / death count limit pairs */
 array DingoVolleyShots = {
     0x000, 16,
     0x200, 16,

@@ -424,10 +424,10 @@ state Vase { // 13
             statusb = 0
             playframes(VASE_BREAK, 0.0, 16.0)
         }
-        else if (mode == 2) {
+        else if (mode == VASE_MODE_CELEBRATE) {
             statusb = 0
             playframes(VASE_2, 0.0, 21.0)
-            do (var loops = VASE_MODE_CELEBRATE) {
+            do (var loops = 0) {
                 playanim(0, VASE_3)
                 playanim(1, VASE_3)
                 playanim(2, VASE_3)

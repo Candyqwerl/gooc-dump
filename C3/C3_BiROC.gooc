@@ -7,6 +7,7 @@
 #anim BIKE_RAMP [Ra1kV] [Ra1kG] 1 1 2
 #else
 #anim BIKE_RAMP [Ra1lV] [Ra1lG] 1 1 2
+#endif
 
 #spawn S_BIKE_RAMP      Bike_Ramp
 #spawn S_BIKE_RAMP_ALT  Bike_Ramp

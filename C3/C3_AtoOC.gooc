@@ -32,7 +32,7 @@
 #tex 0x808080 0 3 1 0 64 32 32 32
 #tex 0x808080 0 3 2 0 96 32 32 32
 
-#spawn S_PUFFER_FISH        Puffer_Fish_Init
+#spawn S_PUFFER_FISH        PufferFish_Init
 #spawn S_SHARK              Shark_Init
 #spawn S_EEL                Eel_Init
 #spawn S_PADDLE             Paddle_Init
@@ -47,53 +47,16 @@
 var AtlantisVar1, AtlantisVar2, AtlantisVar3, AtlantisVar4, AtlantisVar5, AtlantisVar6,
     AtlantisVar7, AtlantisVar8, AtlantisVar9, AtlantisVar10, AtlantisVar11, AtlantisVar12
 
-expr PaddleCycleLength  = AtlantisVar1
-expr PaddleCycleOffset  = AtlantisVar2
-expr PaddleInverted     = AtlantisVar3
-expr PaddleReverse      = AtlantisVar4
-  
-expr FrameOffset        = AtlantisVar1
-expr SharkCycleOffset   = AtlantisVar2
-expr SwimDurationScale  = AtlantisVar3
-expr SharkYaw           = AtlantisVar4
-expr SwimDuration       = AtlantisVar5
-expr SharkHalfCycle     = AtlantisVar6
-expr SharkCycleLength   = AtlantisVar7
-expr SharkYOff          = AtlantisVar8
-expr SharkMaxY          = AtlantisVar9
-expr SharkPathY         = AtlantisVar10
-
-expr PathCycleOffset    = AtlantisVar1
-expr PathCycleLength    = AtlantisVar2
-expr HalfPathCycle      = AtlantisVar3
-expr InflateCycleOffset = AtlantisVar4
-expr InflateCycleLength = AtlantisVar5
-expr DeflatedLoops      = AtlantisVar6
-expr InflatedLoops      = AtlantisVar7
-expr DeflatedDuration   = AtlantisVar8
-expr InflatedDuration   = AtlantisVar9
-expr PufferOldY         = AtlantisVar10
-expr Stationary         = AtlantisVar11
-expr CanSwimAway        = AtlantisVar12
-
-expr PlayerInCurrent    = AtlantisVar2
-expr MidY               = AtlantisVar3
-expr CycleOffset        = AtlantisVar2
-expr FanSpeed           = AtlantisVar1
-
-expr PlayerInTank       = v0
-expr PlayerDistance     = stalltime
-expr PlayerAngle        = field_63
-expr OutsideOpenings    = field_61
-expr OpeningAngle       = field_62
+expr FanSpeed        = AtlantisVar1
+expr EelCycleOffset  = AtlantisVar2
 
 state Eel_Init { // 0
     statusc 0
     code(yaw, cycleoffs) {
         roty = yaw
-        CycleOffset = cycleoffs * 5.35s >> 8
-        if (CycleOffset >= 5.35s) {
-            CycleOffset = 5.35s - 1
+        EelCycleOffset = cycleoffs * 5.35s >> 8
+        if (EelCycleOffset >= 5.35s) {
+            EelCycleOffset = 5.35s - 1
         }
         statusb = FLAG_COLLIDABLE | FLAG_SOLID_ALL
         SetScale(1.75S)
@@ -134,7 +97,7 @@ state Eel_Active { // 1
     code() {
         setanim(EEL_CYCLE)
         do {
-            v0 = time(5.35s, CycleOffset)
+            v0 = time(5.35s, EelCycleOffset)
             if (v0 < 2s) {
                 animframe = 0
             }
@@ -251,6 +214,11 @@ state Crash_Pants { // 3
         sleep()
     }
 }
+
+expr PaddleCycleLength  = AtlantisVar1
+expr PaddleCycleOffset  = AtlantisVar2
+expr PaddleInverted     = AtlantisVar3
+expr PaddleReverse      = AtlantisVar4
 
 state Paddle_Init { // 4
     stateflag 0x4004081
@@ -381,7 +349,7 @@ state Paddle_Wake { // 7
                 v0 = 30deg
             }
             moda = v0 * 9.6 / 30deg
-            changestateif(Paddle_Rotate, (PaddleReverse == 0 && vecx > rotx && abs(degdist(vecx, rotx)) < 12deg) || (PaddleReverse && vecx < rotx && abs(degdist(vecx, rotx)) < 12deg))
+            changestateif(Paddle_Rotate, (!PaddleReverse && vecx > rotx && abs(degdist(vecx, rotx)) < 12deg) || (PaddleReverse && vecx < rotx && abs(degdist(vecx, rotx)) < 12deg))
             if (collider) {
                 ResolvePaddleCollider()
             }
@@ -447,6 +415,17 @@ state Coral_Break { // 11
     }
 }
 
+expr SharkFrameOffset   = AtlantisVar1
+expr SharkCycleOffset   = AtlantisVar2
+expr SwimDurationScale  = AtlantisVar3
+expr SharkYaw           = AtlantisVar4
+expr SwimDuration       = AtlantisVar5
+expr SharkHalfCycle     = AtlantisVar6
+expr SharkCycleLength   = AtlantisVar7
+expr SharkYOff          = AtlantisVar8
+expr SharkMaxY          = AtlantisVar9
+expr SharkPathY         = AtlantisVar10
+
 state Shark_Init { // 12
     statusc 0
     code(cycleoffs, dur_scale, yaw, ymax) {
@@ -456,11 +435,11 @@ state Shark_Init { // 12
         SwimDuration = SwimDurationScale * 1.1s
         SharkHalfCycle = SwimDuration + 1s - 1
         SharkCycleLength = SharkHalfCycle << 1
-        FrameOffset = cycleoffs * SharkCycleLength >> 8
-        if (FrameOffset >= SharkCycleLength) {
-            FrameOffset = SharkCycleLength - 1
+        SharkFrameOffset = cycleoffs * SharkCycleLength >> 8
+        if (SharkFrameOffset >= SharkCycleLength) {
+            SharkFrameOffset = SharkCycleLength - 1
         }
-        SharkCycleOffset = FrameOffset + 0.5s
+        SharkCycleOffset = SharkFrameOffset + 0.5s
         if (SharkCycleOffset >= SharkCycleLength) {
             SharkCycleOffset = SharkCycleLength - 1
         }
@@ -475,7 +454,7 @@ state Shark { // 13
     statusc 0
     code() {
         do (var frame, returning, cycletime) {
-            frame = time(SharkCycleLength, FrameOffset)
+            frame = time(SharkCycleLength, SharkFrameOffset)
             cycletime = time(SharkCycleLength, SharkCycleOffset)
             roty = SharkYaw
             returning = 0
@@ -624,17 +603,30 @@ state Scuba_Gear { // 15
     }
 }
 
-state Puffer_Fish_Init { // 16
+expr PathCycleOffset    = AtlantisVar1
+expr PathCycleLength    = AtlantisVar2
+expr HalfPathCycle      = AtlantisVar3
+expr InflateCycleOffset = AtlantisVar4
+expr InflateCycleLength = AtlantisVar5
+expr DeflatedLoops      = AtlantisVar6
+expr InflatedLoops      = AtlantisVar7
+expr DeflatedDuration   = AtlantisVar8
+expr InflatedDuration   = AtlantisVar9
+expr PufferOldY         = AtlantisVar10
+expr Stationary         = AtlantisVar11
+expr CanSwimAway        = AtlantisVar12
+
+state PufferFish_Init { // 16
     statusc 0
-    code(cyclelen, cycleoffs, inflate_phase, deflated_loops, inflated_loops, stationary, swim_away) {
-        DeflatedLoops = deflated_loops
-        InflatedLoops = inflated_loops
+    code(cyclelen, cycleoffs, phase, deflated, inflated, stationary, swim_away) {
+        DeflatedLoops = deflated
+        InflatedLoops = inflated
         Stationary = stationary
         CanSwimAway = swim_away
         DeflatedDuration = DeflatedLoops * 17
         InflatedDuration = InflatedLoops * 17
         InflateCycleLength = DeflatedDuration + (InflatedDuration + 0.65s)
-        InflateCycleOffset = inflate_phase * InflateCycleLength >> 8
+        InflateCycleOffset = phase * InflateCycleLength >> 8
         if (InflateCycleOffset >= InflateCycleLength) {
             InflateCycleOffset %= InflateCycleLength
         }
@@ -654,11 +646,11 @@ state Puffer_Fish_Init { // 16
         statusb = FLAG_COLLIDABLE | FLAG_SOLID_ALL
         zindex = fieldval(ENTITY_FIELD_ZINDEX)
         PufferOldY = y
-        changestate(Puffer_Fish)
+        changestate(PufferFish)
     }
 }
 
-state Puffer_Fish { // 17
+state PufferFish { // 17
     statusc 0
     code() {
         do {
@@ -710,11 +702,11 @@ state Puffer_Fish { // 17
     trans {
         if (animseq == getanim(PUFFER_FISH_INFLATED)) {
             sendevent(Event25, collider, 100.0)
-            changestateif(Puffer_Fish_Swim_Away, eventaccepted && CanSwimAway)
+            changestateif(PufferFish_SwimAway, eventaccepted && CanSwimAway)
         }
         else {
             sendevent(Event14, collider, 100.0)
-            changestateif(Puffer_Fish_Swim_Away, eventaccepted && CanSwimAway)
+            changestateif(PufferFish_SwimAway, eventaccepted && CanSwimAway)
         }
         var0 = (time(100) << 12) / 100
         rotz = (sin(var0) * 25deg) >> 12
@@ -752,10 +744,10 @@ state Puffer_Fish { // 17
     }
 }
 
-state Puffer_Fish_Swim_Away { // 18
+state PufferFish_SwimAway { // 18
     stateflag 0x21
     statusc 0
-    event => state Puffer_Fish
+    event => state PufferFish
     trans => sub AtlantisTrans
     code() {
         statusb = FLAG_ROT_Y | FLAG_PHYSICS_ENGINE
@@ -778,6 +770,9 @@ state Puffer_Fish_Swim_Away { // 18
         } while (1)
     }
 }
+
+expr PlayerInCurrent = AtlantisVar2
+expr CurrentMidY     = AtlantisVar3
 
 state Fan_Current { // 19
     statusc 0
@@ -815,9 +810,9 @@ state Fan_Current { // 19
                 sendevent(Event50, player, velx, vely, velz)
                 if (!PlayerInCurrent) {
                     PlayerInCurrent = true
-                    MidY = psy + pey >> 1
+                    CurrentMidY = psy + pey >> 1
                     var old_velocity = vely
-                    if (player -> y > MidY) {
+                    if (player -> y > CurrentMidY) {
                         vely = -abs(vely)
                     }
                     else {
@@ -916,6 +911,12 @@ state Atlantis_Enemy_Kill { // 21
         playframe()
     }
 }
+
+expr PlayerInTank       = v0
+expr PlayerDistance     = stalltime
+expr PlayerAngle        = field_63
+expr OutsideOpenings    = field_61
+expr OpeningAngle       = field_62
 
 state Tank_Collision { // 22
     statusc 0x32

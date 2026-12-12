@@ -388,21 +388,11 @@ sub ApplyNavigation() { // S-234
 
 sub ReadNameByte() { // S-337
     var word
-    if (var0 < 4) {
-        word = NameWord0
-    }
-    else if (var0 < 8) {
-        word = NameWord1
-    }
-    else if (var0 < 12) {
-        word = NameWord2
-    }
-    else if (var0 < 16) {
-        word = NameWord3
-    }
-    else if (var0 < 20) {
-        word = NameWord4
-    }
+    if (var0 < 4)       { word = NameWord0 }
+    else if (var0 < 8)  { word = NameWord1 }
+    else if (var0 < 12) { word = NameWord2 }
+    else if (var0 < 16) { word = NameWord3 }
+    else if (var0 < 20) { word = NameWord4 }
     var0 = word << (-8 * (var0 & 3)) & 0xFF
 }
 
